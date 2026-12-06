@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Computer Academy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #333;
+        }
+
+        header {
+            background: #142850;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #27496d;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #142850, #00909e);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffb703;
+            color: black;
+            padding: 12px 25px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .courses {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .course {
+            background: white;
+            padding: 25px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        .course h3 {
+            color: #00909e;
+            margin-bottom: 10px;
+        }
+
+        #inquiry {
+            background: #e5eef8;
+        }
+
+        form {
+            background: white;
+            max-width: 450px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ccc;
+            text-align: left;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        form button {
+            width: 100%;
+            background: #00909e;
+            color: white;
+            padding: 13px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #142850;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Digital Computer Academy</h1>
+    <p>Learn Computer | Build Your Future</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#inquiry">Inquiry</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Welcome to Our Academy</h2>
+    <p>अपने भविष्य को डिजिटल बनाएं और कंप्यूटर सीखें।</p>
+    <a href="#inquiry" class="btn">Inquiry Now</a>
+</div>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p style="margin-top:15px;">
+        Digital Computer Academy में हम विद्यार्थियों को
+        कंप्यूटर और डिजिटल स्किल्स की शिक्षा देते हैं।
+    </p>
+</section>
+
+<section id="courses">
+    <h2>Our Courses</h2>
+    <br>
+
+    <div class="courses">
+
+        <div class="course">
+            <h3>Basic Computer</h3>
+            <p>कंप्यूटर की शुरुआती जानकारी।</p>
+        </div>
+
+        <div class="course">
+            <h3>Web Designing</h3>
+            <p>HTML, CSS और वेबसाइट बनाना सीखें।</p>
+        </div>
+
+        <div class="course">
+            <h3>MS Office</h3>
+            <p>Word, Excel और PowerPoint सीखें।</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="inquiry">
+    <h2>Inquiry Form</h2>
+    <p>कोर्स की जानकारी के लिए नीचे फॉर्म भरें।</p>
+
+    <form id="inquiryForm">
+
+        <label>आपका नाम:</label>
+        <input type="text" placeholder="अपना नाम लिखें" required>
+
+        <label>मोबाइल नंबर:</label>
+        <input type="tel" placeholder="मोबाइल नंबर लिखें"
+        pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>ईमेल:</label>
+        <input type="email" placeholder="अपना ईमेल लिखें" required>
+
+        <label>कोर्स चुनें:</label>
+        <select required>
+            <option value="">कोर्स चुनें</option>
+            <option>Basic Computer</option>
+            <option>Web Designing</option>
+            <option>MS Office</option>
+        </select>
+
+        <label>आपका संदेश:</label>
+        <textarea rows="4" placeholder="अपना संदेश लिखें"></textarea>
+
+        <button type="submit">Submit Inquiry</button>
+
+    </form>
+
+    <p id="message"></p>
+</section>
+
+<footer>
+    <p>© 2026 Digital Computer Academy</p>
+    <p>Thank You For Visiting Our Website!</p>
+</footer>
+
+<script>
+    document.getElementById("inquiryForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        document.getElementById("message").innerHTML =
+        "आपकी Inquiry सफलतापूर्वक सबमिट हो गई है!";
+
+        document.getElementById("message").style.color = "green";
+
+        this.reset();
+    });
+</script>
+
+</body>
+</html>

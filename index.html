@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMARTH COMPUTER CENTER</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <nav class="nav">
+        <img src="Images/logo.png" class="logo" alt="Logo">
+
+        <div class="nav-links">
+            <a href="#home" class="item">Home</a>
+            <a href="#about" class="item">About</a>
+            <a href="#courses" class="item">Courses</a>
+            <a href="#inquiry" class="item">Contact</a>
+        </div>
+    </nav>
+    </div>
+
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Samarth Computer Center</h1>
+            <p>
+                At Samarth Computer Center, we train students in essential computer and digital skills.
+                We help students master computer and digital skills through practical training.
+            </p>
+
+            <button class="hero-btn">
+                <a href="#courses" class="btn-link">
+                    <span>Explore Courses</span>
+                </a>
+            </button>
+        </div>
+    </section>
+
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Welcome to Samarth Computer Classes!
+            Samarth Computer Classes is a place where students learn computer skills and digital knowledge.
+            Our Aim is to provide quality computer education in a simple way and easy way.
+            We offer basic and advanced computer courses to help students improve their knowledge and skills.
+            We focus on both theoretical and practical learning. Our goal is to make every student confident in using
+            computers and modern technology.
+            We provide a friendly learning in environment with proper guidance and support.
+            We believe that computer education is important for a bright future.
+            We help student develop skills that can create better career opportunities.
+            Our mission is to make every student digitally skilled and self confident.
+            Samarth Computer Center- Learn, Grow & Succeed!
+        </p>
+    </section>
+
+    <section id="courses">
+        <h2>Our Courses</h2>
+        <br>
+
+        <div class="courses">
+
+            <div class="course">
+                <h3>Basic Computer</h3>
+                <p>Learn the fundamentals of computers and basic operations.</p>
+            </div>
+
+            <div class="course">
+                <h3>MS Office</h3>
+                <p>Word, Excel and PowerPoint.</p>
+            </div>
+
+            <div class="course">
+                <h3>Tally</h3>
+                <p>Accounting, Billing and GST.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <section id="inquiry">
+        <h2>Inquiry Form</h2>
+        <p>Fill out the form below for course information.</p>
+
+
+        <form id="inquiryForm">
+
+            <label>Your Name:</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <label>Mobile Number:</label>
+            <input type="tel" name="mobile" placeholder="Enter mobile number" pattern="[0-9]{10}" maxlength="10"
+                required>
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Course:</label>
+            <select name="course" required>
+                <option value="">Select Course</option>
+                <option>Basic Computer</option>
+                <option>MS Office</option>
+                <option>Tally</option>
+            </select>
+
+            <label>Message:</label>
+            <textarea name="message" rows="4" placeholder="Enter your message"></textarea>
+
+            <button type="submit" id="submitBtn">Submit Inquiry</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Samarth Computer Center</p>
+        <p>Thank You For Visiting Our Website!</p>
+    </footer>
+
+   <script>
+    $(document).ready(function () {
+
+        $("#inquiryForm").submit(function (e) {
+
+            e.preventDefault();
+
+            let data = {
+                name: $('input[name="name"]').val(),
+                mobile: $('input[name="mobile"]').val(),
+                email: $('input[name="email"]').val(),
+                course: $('select[name="course"]').val(),
+                message: $('textarea[name="message"]').val()
+            };
+
+            let inquiries = JSON.parse(localStorage.getItem("inquiries")) || [];
+
+            inquiries.push(data);
+
+            localStorage.setItem("inquiries", JSON.stringify(inquiries));
+
+            Swal.fire({
+                title: "Success!",
+                text: "Inquiry Submitted Successfully!",
+                icon: "success"
+            });
+
+            $("#inquiryForm")[0].reset();
+
+        });
+
+    });
+</script>
+
+
+</body>
+
+</html>
